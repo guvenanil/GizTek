@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GizTek Mutfak Notları</title>
+<meta name="theme-color" content="#103e34">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Bugünün iki kişilik menüsü, malzeme miktarları ve haftanın alışveriş listesi.">
+<meta name="apple-mobile-web-app-title" content="GizTek">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./menu.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div><h1>GizTek <em>Mutfak Notları</em></h1>
+<p>2 kişilik <i></i> Mantarsız <i></i> 4 haftalık menü</p></div>
+<svg class="citrus" viewBox="0 0 180 104" aria-hidden="true">
+<path d="M98 40Q107 8 156 9Q146 39 98 40" fill="#9bc788"/><path d="M97 39Q64 44 45 7Q85 4 97 39" fill="#659965"/>
+<path d="M99 45Q96 29 67 18M100 42Q109 27 139 16" fill="none" stroke="#124637" stroke-width="2"/>
+<ellipse cx="102" cy="64" rx="39" ry="35" fill="#ef7a35"/><path d="M70 53Q84 27 112 34Q136 39 136 59Q94 51 83 83Q62 73 70 53" fill="#ffa643"/>
+<path d="M93 37l6-1 5-6-1 7 6 4-8-2-6 3 2-4" fill="#447455"/>
+<g fill="#ffcf77"><circle cx="116" cy="46" r="2.2"/><circle cx="122" cy="52" r="1.3"/><circle cx="119" cy="58" r="2"/><circle cx="111" cy="51" r="1.3"/></g>
+<g transform="rotate(14 58 63)"><path d="M13 56A45 45 0 0 0 103 56Z" fill="#ffb443"/><path d="M17 56A41 41 0 0 0 99 56Z" fill="#fff2b8"/><path d="M21 59A37 36 0 0 0 95 59Z" fill="#f98a40"/><path d="M26 76L58 58 39 90M58 94V58L77 90M90 76L58 58" stroke="#fff2b8" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="58" cy="57" r="6" fill="#fff2b8"/></g>
+<path d="M126 92Q144 64 177 76Q162 101 126 92" fill="#7ab379"/><path d="M127 92L164 80" stroke="#174c39" stroke-width="2"/>
+<path fill="#ffd279" d="M29 16q1 9 9 10-8 2-9 10-2-8-9-10 7-1 9-10M159 44q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/>
+</svg></div>
+<div id="weeks" aria-label="Hafta seçimi" role="group"></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="Görünüm">
+<button aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 4v6a3 3 0 0 0 6 0V4M7 4v16M19 20V4q-5 3-4 10h4"/></svg>Günlük menü</button>
+<button aria-controls="list"><svg viewBox="0 0 24 24"><path d="M2 9h20l-3 11H5L2 9ZM6 9l4-6m8 6-4-6M9 13l.5 3m5.5-3-.5 3"/></svg>Alışveriş</button>
+<button aria-controls="guide"><svg viewBox="0 0 24 24"><path d="M12 6q-3-3-10-2v15q6-1 10 2 4-3 10-2V4q-7-1-10 2v15"/></svg>Rehber</button>
+</nav>
+<noscript>Günün menüsünü görmek için tarayıcınızda JavaScript'i açın.</noscript>
+<section id="menu">
+<div class="intro"><h2 id="today" aria-live="polite"></h2><button id="now" aria-label="Bugünün menüsünü göster">Bugün</button></div>
+<div id="days" aria-label="Gün seçimi" role="group"></div>
+<div id="foods"></div>
+<div class="box prep"><h3>Haftalık hazırlık</h3><p id="batch"></p></div>
+<button class="go" id="shopgo">Haftanın alışveriş listesini aç</button>
+</section>
+<section id="list" hidden>
+<div class="intro"><h2 id="shophead"></h2><button class="back" data-home>Bugüne dön</button></div>
+<p id="range"></p>
+<div class="tools"><strong id="score" aria-live="polite"></strong><button id="hidebought">Sadece eksikler</button></div>
+<progress id="bar" aria-label="Alınan ürünler" max="1" value="0"></progress>
+<p class="hint" id="memory"></p>
+<div class="shopping" id="shopping"></div>
+<div class="box"><h3>Kiler kontrolü</h3><p>Evde zeytinyağı, karabiber, kekik, kimyon, tarçın ve az miktarda tuz bulundurun. Bunların miktarı listeye dahil değildir.</p></div>
+<details class="note"><summary>Listede miktarlar nasıl hesaplandı?</summary><p>Miktarlar iki yetişkinin toplamıdır. Bakliyat, bulgur ve makarna kuru, et çiğ, balık ayıklanmış çiğ ağırlıktır. Ekmek dilimle ölçülür. Ara öğünler listeye dahildir.</p></details>
+<button class="reset" id="reset">Bu haftanın işaretlerini kaldır</button>
+</section>
+<section id="guide" hidden>
+<div class="intro"><h2>Mutfak rehberi</h2><button class="back" data-home>Bugüne dön</button></div>
+<div class="box"><h3>Menü nasıl işliyor?</h3><p>Sayfa her açıldığında Türkiye saatine göre bugünün menüsü gelir. Hafta pazartesi başlar. Dördüncü haftadan sonra ilk menüye dönülür.</p><p>Öğüne dokunarak iki kişilik malzemelere bakın. Alışveriş işaretleri her takvim haftası için bu tarayıcıda ayrı saklanır.</p></div>
+<div class="box"><h3>Porsiyonlar</h3><p>Miktarlar iki yetişkinin toplamıdır. Bakliyat, bulgur ve makarna kuru, et çiğ, balık ayıklanmış çiğ ağırlıktır. Ekmek dilimle ölçülür. Ara öğünler listeye dahildir.</p><p>Miktarları iştahınıza ve hareket düzeyinize göre ayarlayabilirsiniz.</p></div>
+<div class="box"><h3>Öğünleri eşleştirirken</h3><p>Nohut, mercimek ve fasulyeyi kapya biber, limon, brokoli veya portakalla birlikte tüketin. C vitamini bitkisel demirin emilimine yardımcı olur. Çay ve kahveyle demirden zengin öğünler arasında en az 1 saat bırakın.</p><p>Balık, süt ürünleri, yumurta ve et B12 kaynaklarıdır.</p></div>
+<div class="box"><h3>Ertesi güne ayırırken</h3><p>Pişen yemeği sığ kaplara bölün ve en geç 2 saat içinde buzdolabına kaldırın. Buzdolabında 48 saat içinde tüketin veya dondurun. Buzdolabında çözdürün. Tekrar ısıtacaksanız yalnızca bir kez, her yeri buhar çıkaracak kadar ısıtın.</p></div>
+<details class="ref note"><summary>Kaynaklar</summary><a href="https://ods.od.nih.gov/factsheets/Iron-Consumer/" target="_blank" rel="noopener noreferrer">NIH · Demir ve C vitamini</a><a href="https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/" target="_blank" rel="noopener noreferrer">NIH · B12 içeren besinler</a><a href="https://northcheshireandmersey.nhs.uk/media/zvokws1b/gastroenterology-how-to-keep-your-iron-levels-healthy.pdf" target="_blank" rel="noopener noreferrer">NHS · Çay, kahve ve öğün aralığı</a><a href="https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/" target="_blank" rel="noopener noreferrer">NHS · Balık çeşitleri ve porsiyonlar</a><a href="https://www.foodallergy.org/resources/avoiding-cross-contact" target="_blank" rel="noopener noreferrer">FARE · Alerjenle temasın önlenmesi</a><a href="https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely" target="_blank" rel="noopener noreferrer">FSA · Pişmiş yemeklerin saklanması</a></details>
+</section>
+<details class="note"><summary>Mantarsız hazırlık için ipuçları</summary><p>Hazır çorbalar, soslar, bulyonlar ve çeşniler mantar tozu veya özü içerebilir. Etiketleri kontrol edin. Emin değilseniz ürünü kullanmayın.</p><p>Mantarla temas eden tava, bıçak, tahta ve tezgâhı sıcak deterjanlı suyla yıkayın. Yemeğin içinden mantarı ayıklamak yeterli olmaz. Dışarıda alerjiyi belirtin ve ortak ızgarayı sorun.</p></details>
+<footer>GizTek Mutfak Notları <i></i> 2 kişilik</footer>
+</main></body></html>
